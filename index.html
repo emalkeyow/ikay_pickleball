@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chibi Pickleball 3D</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+</head>
+<body>
+
+    <!-- PAGE 1: MAIN MENU -->
+    <section id="main-menu-page" class="page-screen active">
+        <div class="menu-card">
+            <span class="page-tag">MAIN MENU</span>
+            <h1>IKA'Y PICKLEBALL</h1>
+            <p class="subtitle">3D Singles OPEN Court</p>
+
+            <div class="btn-group">
+                <button id="play-1v1-btn" class="btn btn-primary">Play 1v1</button>
+                <button id="play-bot-btn" class="btn btn-secondary">Play vs Bot</button>
+                <button id="open-options-btn" class="btn btn-ghost">Options</button>
+            </div>
+
+            <!-- Hidden until Play 1v1 or Play vs Bot is clicked -->
+            <div id="name-prompt-box" class="name-prompt" style="display: none;">
+                <h3 id="name-prompt-title">Enter Player Names</h3>
+                <div class="name-field">
+                    <label for="p1-name-input">Player 1 Name</label>
+                    <input id="p1-name-input" type="text" maxlength="14" placeholder="RED">
+                </div>
+                <div class="name-field">
+                    <label id="p2-name-label" for="p2-name-input">Bot Name</label>
+                    <input id="p2-name-input" type="text" maxlength="14" placeholder="BOT">
+                </div>
+                <div class="btn-row">
+                    <button id="confirm-names-btn" class="btn btn-primary">Start Match</button>
+                    <button id="cancel-names-btn" class="btn btn-ghost">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: OPTIONS -->
+    <section id="options-page" class="page-screen">
+        <div class="menu-card options-card">
+            <div class="card-top">
+                <h2>Options</h2>
+                <button id="back-menu-btn" class="chip-btn">&larr; Main Menu</button>
+            </div>
+
+            <div class="option-block">
+                <h3>Volume Mixer</h3>
+                <div class="slider-row">
+                    <label for="master-vol">Master</label>
+                    <input id="master-vol" type="range" min="0" max="100" value="80">
+                    <span id="master-vol-val" class="slider-readout">80%</span>
+                </div>
+                <div class="slider-row">
+                    <label for="sfx-vol">SFX</label>
+                    <input id="sfx-vol" type="range" min="0" max="100" value="85">
+                    <span id="sfx-vol-val" class="slider-readout">85%</span>
+                </div>
+            </div>
+
+            <div class="option-block">
+                <h3>Court Style</h3>
+                <div id="court-style-group" class="choice-row">
+                    <button class="chip-btn active" data-court="classic">Classic Blue</button>
+                    <button class="chip-btn" data-court="sunset">Sunset Clay</button>
+                    <button class="chip-btn" data-court="sakura">Sakura Night</button>
+                </div>
+            </div>
+
+            <div class="option-block">
+                <h3>Character Style</h3>
+                <div id="palette-group" class="choice-row">
+                    <button class="chip-btn active" data-palette="classic">Red &amp; Green</button>
+                    <button class="chip-btn" data-palette="neon">Coral &amp; Mint</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: GAME -->
+    <section id="game-page" class="page-screen">
+        <div id="hud">
+           <div id="scoreboard">
+            <span class="p1-score">Player 1 (<span id="p1-label">RED</span>): <span id="p1-score-val">0</span></span>
+            &nbsp;&mdash;&nbsp;
+            <span class="p2-score">Player 2 (<span id="p2-label">GREEN</span>): <span id="p2-score-val">0</span></span>
+            <span id="mode-badge" class="badge">P2: BOT</span>
+            <span id="audio-badge" class="badge">SFX: ON</span>
+            </div>
+            <div id="controls-hint">
+                P1: <b>WASD</b> + <b>Space/F Lob: LShift</b> &nbsp;|&nbsp;
+                P2: <b>Arrows</b> + <b>Enter & "/" Lob: RShift</b> &nbsp;|&nbsp;
+                Pause: <b>Esc / P</b> &nbsp;|&nbsp; Mute: <b>M</b>
+            </div>
+            <div id="ball-status">Ready!</div>
+        </div>
+
+        <div id="winner-banner">
+            <h2 id="winner-text">Player 1 Wins!</h2>
+            <p id="winner-sub">Start a rematch or head back to the Main Menu</p>
+            <div class="btn-row">
+                <button id="rematch-btn" class="btn btn-secondary">Rematch</button>
+                <button id="winner-menu-btn" class="btn btn-ghost">Main Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: PAUSE -->
+    <section id="pause-page" class="page-screen">
+        <div class="menu-card">
+            <span class="page-tag">Paused</span>
+            <h2>Match Paused</h2>
+            <p class="subtitle">Score: <span id="pause-p1-score">0</span> &ndash; <span id="pause-p2-score">0</span></p>
+            <div class="btn-group">
+                <button id="resume-btn" class="btn btn-secondary">Resume</button>
+                <button id="restart-match-btn" class="btn btn-primary">Restart Match</button>
+                <button id="pause-options-btn" class="btn btn-ghost">Options</button>
+                <button id="pause-menu-btn" class="btn btn-ghost">Main Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

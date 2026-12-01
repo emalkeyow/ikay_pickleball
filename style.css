@@ -1,0 +1,352 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #121724;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    user-select: none;
+}
+
+/* Full-page screen visibility */
+.page-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+}
+
+.page-screen.active {
+    display: block;
+}
+
+#main-menu-page.active,
+#options-page.active,
+#pause-page.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* Main Menu & Options Page Backdrops */
+#main-menu-page {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(43, 123, 187, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(58, 167, 109, 0.3), transparent 45%),
+        linear-gradient(160deg, #131a2b 0%, #1d2942 55%, #111624 100%);
+}
+
+#options-page {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(255, 234, 167, 0.14), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(46, 213, 115, 0.18), transparent 45%),
+        linear-gradient(160deg, #121826 0%, #1b253b 55%, #101522 100%);
+}
+
+/* Pause Page Backdrop */
+#pause-page {
+    background: rgba(10, 14, 24, 0.72);
+    backdrop-filter: blur(5px);
+    z-index: 30;
+}
+
+.menu-card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(17, 23, 38, 0.94);
+    border: 2px solid rgba(255, 234, 167, 0.45);
+    border-radius: 20px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.options-card {
+    max-width: 470px;
+    text-align: left;
+}
+
+.page-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    background: rgba(255, 234, 167, 0.15);
+    color: #ffeaa7;
+    border: 1px solid rgba(255, 234, 167, 0.4);
+    margin-bottom: 10px;
+}
+
+.menu-card h1 {
+    margin: 0 0 6px 0;
+    font-size: 32px;
+    font-weight: 900;
+    color: #ffeaa7;
+}
+
+.menu-card h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #ffeaa7;
+}
+
+.subtitle {
+    margin: 0 0 24px 0;
+    font-size: 14px;
+    color: #b2bec3;
+}
+
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 13px 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff6b81, #ff4757);
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #7bed9f, #2ed573);
+    color: #0d2116;
+}
+
+.btn-ghost {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffeaa7;
+}
+
+/* Options Controls */
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.option-block {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.option-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.option-block h3 {
+    margin: 0 0 10px 0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #7bed9f;
+}
+
+.slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.slider-row label {
+    width: 64px;
+}
+
+.slider-row input[type="range"] {
+    flex: 1;
+    accent-color: #ffeaa7;
+    cursor: pointer;
+}
+
+.slider-readout {
+    width: 44px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffeaa7;
+}
+
+.choice-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+#palette-group.choice-row {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.chip-btn {
+    padding: 9px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f1f2f6;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.chip-btn.active {
+    background: #ffeaa7;
+    color: #141a29;
+    border-color: #ffeaa7;
+}
+
+/* Game Page HUD & Winner Overlay */
+#game-page canvas {
+    display: block;
+}
+
+#hud {
+    position: absolute;
+    top: 16px;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+    line-height: 1.35;
+    z-index: 22;
+}
+
+#scoreboard {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.p1-score {
+    color: #ff6b81;
+}
+
+.p2-score {
+    color: #7bed9f;
+}
+
+.badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(15, 20, 32, 0.8);
+    border: 1px solid #ffeaa7;
+    color: #ffeaa7;
+    vertical-align: middle;
+}
+
+#controls-hint {
+    font-size: 13px;
+    color: #f1f2f6;
+    margin-top: 2px;
+}
+
+#ball-status {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffeaa7;
+}
+
+#winner-banner {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(15, 20, 32, 0.95);
+    border: 2px solid #ffeaa7;
+    border-radius: 16px;
+    padding: 26px 34px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 25;
+}
+
+#winner-banner h2 {
+    margin: 0 0 8px 0;
+    font-size: 28px;
+    color: #ffeaa7;
+}
+
+#winner-banner p {
+    margin: 0 0 18px 0;
+    font-size: 15px;
+    color: #dfe6e9;
+}
+
+
+.name-prompt {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: left;
+}
+
+.name-prompt h3 {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+}
+
+.name-field {
+    margin-bottom: 10px;
+}
+
+.name-field label {
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+    opacity: 0.85;
+}
+
+.name-field input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(30, 41, 59, 0.9);
+    color: #fff;
+    box-sizing: border-box;
+}
