@@ -211,7 +211,11 @@ body {
     gap: 8px;
 }
 
-#palette-group.choice-row {
+#palette-group.choice-row,
+#rules-group.choice-row,
+#rounds-group.choice-row,
+#coach-group.choice-row,
+#view-group.choice-row {
     grid-template-columns: repeat(2, 1fr);
 }
 
@@ -249,18 +253,66 @@ body {
 }
 
 #scoreboard {
-    font-size: 24px;
+    display: inline-flex;
+    align-items: stretch;
+    gap: 8px;
+    text-shadow: none;
+}
+
+.team-card {
+    display: grid;
+    grid-template-columns: minmax(70px, 130px) auto;
+    align-items: center;
+    column-gap: 10px;
+    padding: 6px 14px;
+    border-radius: 14px;
+    background: #141a29;
+    border: 3px solid transparent;
+}
+
+.team-name {
+    font-size: 16px;
     font-weight: 800;
-    letter-spacing: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
-.p1-score {
-    color: #ff6b81;
+.team-score {
+    grid-row: span 2;
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1;
 }
 
-.p2-score {
-    color: #7bed9f;
+.pips {
+    font-size: 12px;
+    min-height: 14px;
 }
+
+.p1-card { color: #ff6b81; }
+.p2-card { color: #7bed9f; }
+.p2-card .team-score { grid-column: 1; grid-row: 1 / span 2; }
+.p2-card .team-name, .p2-card .pips { grid-column: 2; }
+.p2-card { grid-template-columns: auto minmax(70px, 130px); }
+
+.team-card.serving { border-color: #ffeaa7; }
+.team-card.serving .team-name::after { content: ' ●'; color: #ffeaa7; }
+
+.score-middle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 76px;
+    padding: 4px 8px;
+    border-radius: 14px;
+    background: #141a29;
+}
+
+#match-clock { font-size: 20px; font-weight: 800; }
+#round-label { font-size: 10px; font-weight: 800; color: #ffeaa7; letter-spacing: 1px; }
+
+#badges { margin-top: 4px; }
 
 .badge {
     display: inline-block;
@@ -276,13 +328,22 @@ body {
 }
 
 #controls-hint {
+    display: table;
+    margin: 4px auto 0;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: rgba(20, 26, 41, 0.8);
     font-size: 13px;
     color: #f1f2f6;
-    margin-top: 2px;
 }
 
 #ball-status {
-    margin-top: 6px;
+    display: table;
+    max-width: 92%;
+    margin: 6px auto 0;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #141a29;
     font-size: 15px;
     font-weight: 700;
     color: #ffeaa7;
@@ -350,3 +411,148 @@ body {
     color: #fff;
     box-sizing: border-box;
 }
+/* Scrollable menus and a smaller scoreboard on small screens */
+#main-menu-page.active, #options-page.active { overflow-y: auto; }
+.menu-card { margin: auto; }
+
+@media (max-width: 560px), (max-height: 500px) {
+    #hud { top: 6px; }
+    .team-card { grid-template-columns: minmax(0, 76px) auto; padding: 4px 8px; column-gap: 6px; }
+    .p2-card { grid-template-columns: auto minmax(0, 76px); }
+    .team-name { font-size: 12px; }
+    .team-score { font-size: 28px; }
+    .score-middle { min-width: 56px; }
+    #match-clock { font-size: 15px; }
+    #controls-hint { display: none; }
+    #ball-status { font-size: 12px; }
+    .menu-card { padding: 20px 18px; }
+}
+
+/* Kitchen Coach and tutorial cards */
+#coach-card, #tutorial-card {
+    display: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, 94vw);
+    gap: 16px;
+    align-items: center;
+    padding: 16px 20px;
+    background: rgba(20, 26, 41, 0.96);
+    border: 3px solid #7bed9f;
+    border-radius: 18px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    z-index: 27;
+}
+
+#coach-card { top: 12px; z-index: 28; }
+#coach-card.show { display: flex; }
+body.learning #tutorial-card { display: flex; top: 10px; }
+body.learning #ball-status { display: none; }
+body.learning #badges, body.learning #controls-hint,
+body.learning .score-middle, body.learning #scoreboard { display: none; }
+
+.pickle svg { width: 74px; display: block; }
+.coach-text { flex: 1; }
+.coach-text h3 { margin: 2px 0 4px; font-size: 20px; color: #ffeaa7; }
+.coach-text p { margin: 0 0 8px; font-size: 14px; line-height: 1.4; }
+.coach-tag { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #7bed9f; }
+#tutorial-note { margin: 0; font-weight: 800; color: #7bed9f; min-height: 1.4em; }
+
+/* "NICE SHOT!" pop-ups: centred, small and gentle */
+#popup {
+    position: absolute;
+    top: 135px;
+    width: 100%;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 900;
+    -webkit-text-stroke: 4px #141a29;
+    paint-order: stroke fill;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 24;
+}
+
+#popup.show { animation: pop 1.1s ease-out; }
+
+@keyframes pop {
+    0% { opacity: 0; transform: scale(0.9); }
+    15% { opacity: 0.9; transform: scale(1); }
+    75% { opacity: 0.9; }
+    100% { opacity: 0; }
+}
+
+/* Layout: badges beside Player 2's score, controls along the bottom */
+#scoreboard { position: relative; }
+
+#badges {
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0 0 0 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+#badges .badge { margin: 0; }
+
+#controls-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Options now has more choices, so it can scroll */
+#options-page.active { overflow-y: auto; }
+#options-page .menu-card { margin: auto; }
+
+/* Ranks, paddles and leaderboard */
+.paddle-picker { display: flex; gap: 6px; margin-top: 6px; }
+.paddle-picker:empty { display: none; }
+.paddle-chip {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.06);
+    color: #f1f2f6;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.paddle-chip.active { border-color: #ffeaa7; }
+.paddle-chip:disabled { opacity: 0.4; cursor: default; }
+.swatch { width: 18px; height: 18px; border-radius: 50%; }
+
+#winner-banner #winner-rank { white-space: pre-line; font-weight: 800; color: #7bed9f; }
+#winner-rank:empty { display: none; }
+
+#board {
+    display: none;
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    padding: 24px;
+    background: #141a29;
+    z-index: 26;
+}
+#board.show { display: flex; }
+#board table { width: 100%; border-collapse: collapse; font-size: 14px; }
+#board th, #board td { padding: 6px 4px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+#board th { color: #7bed9f; font-size: 11px; text-transform: uppercase; }
+.board-help { font-size: 12px; line-height: 1.5; color: #b2bec3; }
+#board-empty { text-align: center; }
+
+/* Hide the menu buttons while names are being entered, so Start Match fits on screen */
+#main-menu-page .menu-card:has(.name-prompt[style*="block"]) > .btn-group { display: none; }

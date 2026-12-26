@@ -36,6 +36,14 @@
                     <label id="p2-name-label" for="p2-name-input">Bot Name</label>
                     <input id="p2-name-input" type="text" maxlength="14" placeholder="BOT">
                 </div>
+                <div id="bot-level-field" class="name-field">
+                    <label>Bot Level</label>
+                    <div id="level-group" class="choice-row">
+                        <button class="chip-btn" data-level="easy">Easy</button>
+                        <button class="chip-btn active" data-level="medium">Medium</button>
+                        <button class="chip-btn" data-level="hard">Hard</button>
+                    </div>
+                </div>
                 <div class="btn-row">
                     <button id="confirm-names-btn" class="btn btn-primary">Start Match</button>
                     <button id="cancel-names-btn" class="btn btn-ghost">Cancel</button>
@@ -64,6 +72,52 @@
                     <input id="sfx-vol" type="range" min="0" max="100" value="85">
                     <span id="sfx-vol-val" class="slider-readout">85%</span>
                 </div>
+                <div class="slider-row">
+                    <label for="music-vol">Music</label>
+                    <input id="music-vol" type="range" min="0" max="100" value="40">
+                    <span id="music-vol-val" class="slider-readout">40%</span>
+                </div>
+            </div>
+
+            <div class="option-block">
+                <h3>Rules</h3>
+                <div id="rules-group" class="choice-row">
+                    <button class="chip-btn active" data-rules="real">Real Rules</button>
+                    <button class="chip-btn" data-rules="easy">Easy Rules</button>
+                </div>
+            </div>
+
+            <div class="option-block">
+                <h3>Camera (vs Bot, or press C)</h3>
+                <div id="view-group" class="choice-row">
+                    <button class="chip-btn active" data-view="court">Court View</button>
+                    <button class="chip-btn" data-view="first">First Person</button>
+                </div>
+            </div>
+
+            <div class="option-block">
+                <h3>Kitchen Coach</h3>
+                <div id="coach-group" class="choice-row">
+                    <button class="chip-btn active" data-coach="on">Coach On</button>
+                    <button class="chip-btn" data-coach="off">Coach Off</button>
+                </div>
+            </div>
+
+            <div class="option-block">
+                <h3>Match Length</h3>
+                <div id="rounds-group" class="choice-row">
+                    <button class="chip-btn" data-games="1">One Game</button>
+                    <button class="chip-btn active" data-games="2">Best of 3</button>
+                </div>
+            </div>
+
+            <div class="option-block">
+                <h3>Players</h3>
+                <div id="character-group" class="choice-row">
+                    <button class="chip-btn active" data-set="sporty">Sporty</button>
+                    <button class="chip-btn" data-set="friends">Friends</button>
+                    <button class="chip-btn" data-set="fantasy">Robot &amp; Alien</button>
+                </div>
             </div>
 
             <div class="option-block">
@@ -76,7 +130,7 @@
             </div>
 
             <div class="option-block">
-                <h3>Character Style</h3>
+                <h3>Team Colors</h3>
                 <div id="palette-group" class="choice-row">
                     <button class="chip-btn active" data-palette="classic">Red &amp; Green</button>
                     <button class="chip-btn" data-palette="neon">Coral &amp; Mint</button>
@@ -89,16 +143,29 @@
     <section id="game-page" class="page-screen">
         <div id="hud">
            <div id="scoreboard">
-            <span class="p1-score">Player 1 (<span id="p1-label">RED</span>): <span id="p1-score-val">0</span></span>
-            &nbsp;&mdash;&nbsp;
-            <span class="p2-score">Player 2 (<span id="p2-label">GREEN</span>): <span id="p2-score-val">0</span></span>
-            <span id="mode-badge" class="badge">P2: BOT</span>
-            <span id="audio-badge" class="badge">SFX: ON</span>
+                <div id="card-p1" class="team-card p1-card">
+                    <span class="team-name" id="p1-label">RED</span>
+                    <span class="team-score" id="p1-score-val">0</span>
+                    <span class="pips" id="p1-pips"></span>
+                </div>
+                <div class="score-middle">
+                    <span id="match-clock">0:00</span>
+                    <span id="round-label">ROUND 1</span>
+                </div>
+                <div id="card-p2" class="team-card p2-card">
+                    <span class="team-name" id="p2-label">GREEN</span>
+                    <span class="team-score" id="p2-score-val">0</span>
+                    <span class="pips" id="p2-pips"></span>
+                </div>
+                <div id="badges">
+                    <span id="mode-badge" class="badge">BOT</span>
+                    <span id="audio-badge" class="badge">SFX: ON</span>
+                </div>
             </div>
             <div id="controls-hint">
                 P1: <b>WASD</b> + <b>Space/F Lob: LShift</b> &nbsp;|&nbsp;
                 P2: <b>Arrows</b> + <b>Enter & "/" Lob: RShift</b> &nbsp;|&nbsp;
-                Pause: <b>Esc / P</b> &nbsp;|&nbsp; Mute: <b>M</b>
+                View: <b>C</b> &nbsp;|&nbsp; Pause: <b>Esc / P</b> &nbsp;|&nbsp; Mute: <b>M</b>
             </div>
             <div id="ball-status">Ready!</div>
         </div>
@@ -129,5 +196,6 @@
     </section>
 
     <script src="script.js"></script>
+    <script src="learn.js"></script>
 </body>
 </html>
