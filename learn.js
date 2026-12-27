@@ -351,11 +351,13 @@ function judgeLesson(winnerId, reason) {
 
     if (passed && type === 'dink' && !(Math.abs(tutorial.landedZ) <= KITCHEN_LINE_Z + 0.1)) {
         passed = false;
-        note = 'Good hit, but too deep. Hold W while you press Space.';
+        note = isTouch
+            ? 'Good hit, but too deep. Push the stick up while you tap HIT.'
+            : 'Good hit, but too deep. Hold W while you press Space.';
     }
     if (passed && type === 'lob' && !tutorial.lobbed) {
         passed = false;
-        note = 'Good hit! Now hold left Shift to lob it.';
+        note = isTouch ? 'Good hit! Now use the LOB button.' : 'Good hit! Now hold left Shift to lob it.';
     }
     if (type === 'move' || type === 'done') passed = false;
 

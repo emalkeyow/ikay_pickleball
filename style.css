@@ -556,3 +556,62 @@ body.learning .score-middle, body.learning #scoreboard { display: none; }
 
 /* Hide the menu buttons while names are being entered, so Start Match fits on screen */
 #main-menu-page .menu-card:has(.name-prompt[style*="block"]) > .btn-group { display: none; }
+
+/* Touch controls for phones and tablets */
+#game-page { touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#touch-controls { --stick: clamp(104px, 22vmin, 170px); --btn: clamp(62px, 13vmin, 96px); }
+.stick, .hit-buttons, #touch-tools { position: absolute; z-index: 23; touch-action: none; }
+.stick {
+    width: var(--stick);
+    height: var(--stick);
+    border-radius: 50%;
+    background: rgba(20, 26, 41, 0.45);
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    bottom: calc(16px + env(safe-area-inset-bottom));
+}
+.knob {
+    position: absolute;
+    inset: 28%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+}
+.hit-buttons { display: flex; gap: 10px; align-items: flex-end; bottom: calc(24px + env(safe-area-inset-bottom)); }
+.touch-btn {
+    width: var(--btn);
+    height: var(--btn);
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 900;
+    opacity: 0.85;
+    touch-action: none;
+}
+.touch-btn:active { transform: scale(0.92); opacity: 1; }
+.touch-btn.hit { background: #ff4757; }
+.touch-btn.lob { background: #1e90ff; margin-bottom: 22px; }
+#touch-tools {
+    top: auto;
+    left: 50%;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+}
+#touch-tools .chip-btn { background: rgba(20, 26, 41, 0.85); }
+
+/* Against the bot: stick on the left, buttons on the right */
+.stick.side-p1 { left: calc(16px + env(safe-area-inset-left)); }
+.hit-buttons.side-p1 { right: calc(16px + env(safe-area-inset-right)); }
+.side-p2 { display: none !important; }
+
+/* 1v1: player 1 on the left, player 2 on the right, buttons above each stick */
+.versus .side-p2.stick { display: block !important; right: calc(16px + env(safe-area-inset-right)); }
+.versus .side-p2.hit-buttons { display: flex !important; right: calc(16px + env(safe-area-inset-right)); }
+.versus .hit-buttons.side-p1 { left: calc(16px + env(safe-area-inset-left)); right: auto; }
+.versus .hit-buttons { bottom: calc(var(--stick) + 28px + env(safe-area-inset-bottom)); }
+.versus #touch-view { display: none; }
+
+body.touch #controls-hint, body.touch #badges { display: none; }
+body.touch .name-field input { font-size: 16px; }   /* stops phones zooming in while typing */

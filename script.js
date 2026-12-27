@@ -25,6 +25,9 @@ const MOMENTUM_TIME = 0.45;                  // seconds after a volley when step
 const SERVE_X = 1.5;
 const SERVE_CONTACT_Y = 0.8;                 // ball is held below the waist (underhand serve)
 
+// Phones and tablets (a finger is the main pointer).
+const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
 const hooks = {};    // learn.js adds the tutorial, coach and crowd here
 
 const BOT_LEVELS = {
@@ -853,6 +856,7 @@ function setupServe(serverId) {
     const score = `${scoreOf(serverId)}-${scoreOf(serverId === 1 ? 2 : 1)}`;
     let prompt = serverId === 1 ? ' — press Space or F!' : ' — press Enter or /!';
     if (serverId === 2 && gameState.p2IsBot) prompt = '';
+    if (isTouch && prompt) prompt = ' — tap HIT!';
     statusEl.textContent = `${score}: ${nameOf(serverId)} serves from the ${side}${prompt}`;
     updateScoreboard();
     syncBallVisuals();
